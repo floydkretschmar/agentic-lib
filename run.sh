@@ -28,6 +28,11 @@ run_build() {
   :
 }
 
+run_local() {
+  # The single command that starts the application locally and seeds its test data
+  :
+}
+
 safety_hook() {
   python3 "$project_directory/hooks/pre_tool_use_policy.py" "$project_directory"
 }
@@ -54,6 +59,9 @@ case "${1:-}" in
   build)
     run_build
     ;;
+  run-local)
+    run_local
+    ;;
   safety-hook)
     safety_hook
     ;;
@@ -61,7 +69,7 @@ case "${1:-}" in
     setup_environment
     ;;
   *)
-    echo "Usage: $0 {test|lint|format|build|safety-hook|setup-environment}" >&2
+    echo "Usage: $0 {test|lint|format|build|run-local|safety-hook|setup-environment}" >&2
     exit 2
     ;;
 esac

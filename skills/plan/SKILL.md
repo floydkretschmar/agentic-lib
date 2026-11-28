@@ -22,9 +22,31 @@ If the user wants to do anything bigger than a small bugfix or layout adjustment
 If the user refers to external information that you do not know, such as products, web pages, or design patterns, use web-researcher-agents to verify relevant information. Never guess from your internal memory when concrete APIs, contracts and verifiable information are concerned.
 
 ### Step 5: Create a spec
-Have at least one architect-agent produce a complete design approach for implementing the requested feature. If the user plans a big change, have at least two architect-agents create radically different design approaches. Scale the number of agents and approaches with the complexity of the feature. Each subagent must sketch the modules it wants to create or modify and the public interfaces where the feature will be tested. They should prefer existing public interfaces to new ones, and use as few public interfaces as possible, ideally one.
+Have at least one architect-agent design the change. For a big change, run two to four architect-agents in parallel, and scale their number with the complexity of the feature. Each one must sketch the modules it wants to create or modify and the public interfaces where the feature will be tested. They should prefer existing public interfaces to new ones, and use as few public interfaces as possible, ideally one.
 
-Critically evaluate the resulting designs based on your understanding. If multiple designs have been proposed, compare all of them and synthesize one approach from the best aspects of each. Ask the user if these modules and this approach match their expectations.
+Give every architect the same facts. When you run more than one, give each a different angle from the list below, and pick the angles that fit the change. With two architects, use smallest change and restructure first, because they differ the most. Do not show an architect another design or the design that you prefer.
+
+<architect-angles>
+
+- **Smallest change.** Reuse the existing modules and public interfaces, and add as little as possible.
+- **Restructure first.** Design what you would build if the requirement had existed from the start. Reach it with a restructuring that changes no behavior, followed by a small change.
+- **One deep module.** Put the new behavior behind one small interface that hides as much as possible.
+- **Caller first.** Start from the code that the most common caller would write, and design the modules behind it.
+
+</architect-angles>
+
+Read every design in full. Then compare the designs on each of these points:
+
+- How many parts and new public interfaces the design adds, and what it lets the codebase delete.
+- Whether each piece of data has one owner and each task has one way to do it.
+- How hard its decisions are to undo.
+- Where the tests attach.
+
+Pick one design as the base. Take over a part of another design only where it is clearly better, and check that the result still has one owner for each piece of data and dependencies that point in one direction. Do not merge the designs into an average, because a merged design loses the coherence of each one.
+
+If the designs agree, that is strong evidence for them. If they differ widely, the brief left an important question open. Find that question, settle it with the user through the `interview` skill, and run the architects again.
+
+Ask the user if the modules and the approach match their expectations.
 
 When you fully understand the problem and the solution, write the spec file `docs/specs/YYYY-MM-DD-<feature-name>.md` with the template [spec-template.md](spec-template.md).
 
@@ -83,19 +105,19 @@ Write the implementation plan file `docs/implementation-plans/YYYY-MM-DD-<featur
 
 ### Step 10: Implementation plan review
 
-Spawn a fresh review-agent to review both the spec and the implementation plan with the exact prompt in [review-prompt.md](review-prompt.md), and replace only its placeholders.
+Spawn a fresh plan-reviewer-agent to review both the spec and the implementation plan with the exact prompt in [review-prompt.md](review-prompt.md), and replace only its placeholders.
 
 ### Step 11: Incorporate feedback
 
 If the reviewer returns `NEEDS_CHANGES`:
 1. Use the `interview` skill to clarify strategic questions that the reviewer might have brought up
-2. Update the spec and the implementation plan, and record each finding with its fix under `Review findings` in the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
-3. Run a fresh review-agent with the prompt from Step 10
-4. Repeat until the verdict is `PASSED`
+2. Update the spec and the implementation plan, and record each finding in the `Decision log` of the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
+3. Run a fresh plan-reviewer-agent with the prompt from Step 10
+4. Repeat until the verdict is `PASSED`, for at most 3 reviews. After the third review, present each remaining blocking finding to the user as a decision. Reaching the limit is not a pass
 
-### Step 12: Write ADR (optional)
+### Step 12: Update docs
 
-Consider if any of the decisions made in this session justify writing an ADR. ADRs are never amended, only (partially) replaced. Only offer to create an ADR when a decision...
+Consider if any of the decisions made justify writing an ADR. ADRs are never amended, only (partially) replaced. Only offer to create an ADR when a decision...
 
 1. ... is hard to reverse and the cost of changing your mind later is meaningful
 2. ... is surprising without context and a future reader will wonder "why did they do it this way?"

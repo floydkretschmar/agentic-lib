@@ -114,14 +114,15 @@ A complete list of ALL refactor candidates for this vertical slice, in both prod
   - [ ] Step 2.4
 - ...
 
-# Review findings
-- Spec and plan review
-- Phase 1
-  - [Finding 1] -> [Planned fix]
-  - [Finding 2] -> [Planned fix]
-  - [Open question] -> [Recorded decision]
-  - ...
-- Phase 2
-- ...
+# Decision log
+[One entry for each finding, deviation and decision of the plan review, the implementation and the code review. Number the entries in order and never renumber them. Later edits change only the `Outcome` of an entry. A reversed decision is a new entry that names the entry it replaces.]
+
+- D1 | [Spec and plan review | Phase N | Review] | [Source: plan-reviewer-agent, implementation-reviewer-agent, qa-agent, implementation-agent, orchestrator or user] | [Kind: blocking, suggestion, pre-existing, deviation or ruling] | [What was found or decided, in one sentence]
+  - Evidence: [file:line, a command and its output, or the spec section. For a deviation, what the plan expects and what the code shows. For a finding declined as wrong, the concrete disproof]
+  - Decision: [fix, boy scout, user decision or declined], because [reason]
+  - Cost if wrong: [What breaks if the decision is wrong, and how hard it is to undo]
+  - Outcome: [open, fixed in <commit>, decided by the user: <answer>, or declined]
+  - Cost of fix: [estimated cost of complexity in the code base. only needed for those fixes that require edits]
+- D2 | ...
 
 </implementation-plan-template>

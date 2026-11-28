@@ -15,6 +15,7 @@ When you make or propose any change, make sure to follow the ADRs in `docs/adr/*
 - **Be explicit about uncertainty.** If you cannot make sure that something is true, say so.
 - **No laziness.** Find the root cause and write a production-quality fix, never a temporary one.
 - **Refactor after green.** After the behavior is green, always do the refactor step of TDD with the /tdd skill.
+- **Record repeating issues.** If a problem (review finding, user steering, dismissed issue, ...) comes back multiple times, offer to record it in the cheapest durable form: a lint rule or a test when a tool can check it, otherwise a rule in this file.
 
 # Forbidden actions
 - **Never push or create PRs without explicit user approval.**

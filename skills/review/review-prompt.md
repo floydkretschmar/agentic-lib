@@ -2,17 +2,19 @@
 
 <review-prompt-template>
 
-Your task is to confirm two things:
+Your task is to find out two things:
 1. Does the delivered behavior give users what the spec promises: nothing missing, nothing contradicted, nothing extra.
 2. Identify any defects, risk, and code quality issues in the implemented change
 
 Inputs:
 - [ originating spec source as identified ]
-- [ The full diff command and commit list ]
-- Tasks marked "done" in the spec/implementation plan
+- [ The full diff command and the fixed point ]
 
-Addressed from last review:
-[ List ALL changes that have been addressed by previous reviews ]
+Claims to check after your own pass:
+- The commit list, and the tasks marked "done" in the implementation plan
+
+Earlier findings:
+[ Each Decision log entry of earlier review rounds by its id, copied word for word with its decision and outcome. Write "none" for the first review ]
 
 ## Spec review
 List what the spec requires for the scope under review. For each item, find out what the product now does. Then report:
@@ -34,7 +36,7 @@ The measures below tell you where to look. Report only what you can show in the 
 3. **Data integrity**: transaction boundaries, partial writes, migrations that lose or orphan data, incompatible changes to persisted formats or public contracts.
 4. **Security**: missing authorization on new paths, injection (SQL, command, path, markup), unvalidated input crossing a trust boundary, secrets in code or logs, weak or home-made cryptography, unvetted new dependencies.
 5. **Performance and resources**: queries inside loops, unbounded result sets, loops or retries, missing timeouts, unreleased handles, races on shared state.
-6. **Test quality**: every new behavior has a test through a public interface, and that test fails if the behavior breaks. Tests do not mock internal collaborators, every test has meaningful assertions, and no test is coupled to implementation detail. Database or domain invariants do not change without integration-test coverage.
+6. **Test quality**: every new behavior has a test through a public interface, and that test fails if the behavior breaks. Tests do not mock internal collaborators, every test has meaningful assertions, and no test is coupled to implementation detail. Database or domain invariants do not change without integration-test coverage. End-to-end tests wait for a condition, never for a fixed delay or network idle, and do not locate an element by the text that they assert.
 7. **Complexity**: units that a reader cannot understand in one read. Look closer at units over about 30 lines, over 10 branch points, nested deeper than 3 levels, or with more than 4 parameters.
 8. **Duplication**: the same logic shape, roughly 6 lines or more, in more than one place in the change, or code that re-implements something that the codebase already has.
 9. **Speculative generality**: internal abstractions, parameters, configuration, flags, or extension points that no requirement in the spec needs.

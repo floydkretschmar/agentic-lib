@@ -23,10 +23,14 @@ hooks = true
 config_file = "./agents/architect-agent.toml"
 [agents.codebase-researcher-agent]
 config_file = "./agents/codebase-researcher-agent.toml"
+[agents.implementation-agent]
+config_file = "./agents/implementation-agent.toml"
+[agents.implementation-reviewer-agent]
+config_file = "./agents/implementation-reviewer-agent.toml"
+[agents.plan-reviewer-agent]
+config_file = "./agents/plan-reviewer-agent.toml"
 [agents.qa-agent]
 config_file = "./agents/qa-agent.toml"
-[agents.review-agent]
-config_file = "./agents/review-agent.toml"
 [agents.web-researcher-agent]
 config_file = "./agents/web-researcher-agent.toml"
 
