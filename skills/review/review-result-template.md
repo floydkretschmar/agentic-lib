@@ -1,6 +1,6 @@
 <review-result-template>
 
-## Implementation Review
+## Review result
 **Verdict:** PASSED | NEEDS_CHANGES
 **Coverage:** <N> of <M> in-scope stories and criteria delivered
 

@@ -13,18 +13,18 @@ Start from the question "What is the user trying to do?". Are they trying to fix
 
 Explore the repository using codebase-researcher-agents to make sure that the assertions in the conversation are correct, and to understand the current state of the codebase. Check existing documentation such as ADRs or other project documentation.
 
-### Step 3: Interview the user for deeper
+### Step 3: Interview the user for a deeper understanding
 
 If the user wants to do anything bigger than a small bugfix or layout adjustment use the `interview` skill to get a deeper understanding.
 
 ### Step 4: Explore the web
 
-If the user refers to external information that you do not know, such as products, web pages, or design patterns, use web-researcher-agents to verify relevant information. Never guess from your internal memory when concrete apis, contracts and verifiable information is concerned.
+If the user refers to external information that you do not know, such as products, web pages, or design patterns, use web-researcher-agents to verify relevant information. Never guess from your internal memory when concrete APIs, contracts and verifiable information are concerned.
 
 ### Step 5: Create a spec
-Have at least one architect-agents produce a complete design approach for implementing the requested feature. If the user plans a big change, have at least two architect-agents create radically different design approaches. Scale the number of agents and approaches with the complexity of the feature. Each subagent must sketch the modules it wants to create or modify and the public interfaces where the feature will be tested. They should prefer existing public interfaces to new ones, and use as few public interfaces as possible, ideally one.
+Have at least one architect-agent produce a complete design approach for implementing the requested feature. If the user plans a big change, have at least two architect-agents create radically different design approaches. Scale the number of agents and approaches with the complexity of the feature. Each subagent must sketch the modules it wants to create or modify and the public interfaces where the feature will be tested. They should prefer existing public interfaces to new ones, and use as few public interfaces as possible, ideally one.
 
-Critically evaluate the resulting designs based on your understanding. If multiple designs have been proposed, compare all all of them and synthesize one approach from the best aspects of each. Ask the user if these modules and this approach match their expectations.
+Critically evaluate the resulting designs based on your understanding. If multiple designs have been proposed, compare all of them and synthesize one approach from the best aspects of each. Ask the user if these modules and this approach match their expectations.
 
 When you fully understand the problem and the solution, write the spec file `docs/specs/YYYY-MM-DD-<feature-name>.md` with the template [spec-template.md](spec-template.md).
 
@@ -38,11 +38,11 @@ Identify the high-level decisions that are unlikely to change during implementat
 - Authentication / authorization approach
 - Third-party service boundaries
 
-Put these decisions in the plan header, so that every phase can reference them.
+Record these decisions in the `Implementation Decisions` section of the spec, so that every phase can reference them.
 
 ### Step 7: Draft the implementation plan
 
-Breakdown down the spec into a set of tasks. Each task has to be a vertical slice.
+Break down the spec into a set of tasks. Each task has to be a vertical slice.
 
 **Important:** If the user wants a small change, having a SINGLE task is not just accepted, but desired. Do not break work down just for the sake of breaking it down.
 
@@ -83,12 +83,30 @@ Write the implementation plan file `docs/implementation-plans/YYYY-MM-DD-<featur
 
 ### Step 10: Implementation plan review
 
-Spawn a fresh review-agent to review both the spec and the implementation plan with the exact prompt in [reviewer-prompt.md](reviewer-prompt.md), and replace only its placeholders.
+Spawn a fresh review-agent to review both the spec and the implementation plan with the exact prompt in [review-prompt.md](review-prompt.md), and replace only its placeholders.
 
 ### Step 11: Incorporate feedback
 
 If the reviewer returns `NEEDS_CHANGES`:
 1. Use the `interview` skill to clarify strategic questions that the reviewer might have brought up
-2. Update the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
-3. Run a fresh reviewer
+2. Update the spec and the implementation plan, and record each finding with its fix under `Review findings` in the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
+3. Run a fresh review-agent with the prompt from Step 10
 4. Repeat until the verdict is `PASSED`
+
+### Step 12: Write ADR (optional)
+
+Consider if any of the decisions made in this session justify writing an ADR. ADRs are never amended, only (partially) replaced. Only offer to create an ADR when a decision...
+
+1. ... is hard to reverse and the cost of changing your mind later is meaningful
+2. ... is surprising without context and a future reader will wonder "why did they do it this way?"
+3. ... is the result of a real trade-off and there were genuine alternatives which were discarded for specific reasons
+4. ... (partially) reverses a previous decision with the explicit approval of the user.
+
+### Step 13: Present final results
+
+After the review passes, give the user a summary of the planning session:
+
+1. The feature to be built
+2. All open questions that were answered in the session and how
+3. The phases in which the feature will be built
+4. The decisions captured as ADRs

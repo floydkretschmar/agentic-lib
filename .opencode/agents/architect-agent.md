@@ -1,7 +1,7 @@
 ---
 description: Principal software architect that designs implementation approaches, module boundaries, and phased implementation plans grounded in the existing codebase, and balances simplicity against maintainability. Use for specs, implementation plans, architectural decisions, refactoring plans, and integration strategies. Designs and advises, does not implement.
 mode: subagent
-model: anthropic/claude-fable-5-2#high
+model: claude-fable-5-2#high
 permissions:
   - action: edit
     resource: "*"

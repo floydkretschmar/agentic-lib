@@ -4,15 +4,15 @@
 
 ## Problem Statement
 
-The problem that the user has, from the user's perspective.
+[ The problem that the user has, from the user's perspective. ]
 
 ## Solution
 
-The solution to the problem, from the user's perspective.
+[ The solution to the problem, from the user's perspective. ]
 
 ## User Stories
 
-An extensive, numbered list of user stories that covers all aspects of the feature. Each user story must use this format:
+A numbered list of user stories that covers all aspects of the feature. Each user story must use this format:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -22,21 +22,21 @@ An extensive, numbered list of user stories that covers all aspects of the featu
 
 ## Implementation Decisions
 
-A list of the implementation decisions that you made. It can include:
+A list of the implementation decisions that were made during the planning session.
 
-- The modules that the feature builds or modifies, with a clear description of their public interfaces
-- Technical clarifications for the developer
+- The modules that the feature builds or modifies
+- The interfaces of those modules
+- Technical clarifications from the user
 - Architectural decisions
 - Schema or database changes
-- API contracts: if the feature integrates external APIs, state the functions, endpoints, and contracts to use, from authoritative sources such as the API docs
-- Dependencies: if the feature adds or modifies dependencies, state the EXACT version to use in one or more version matrices
+- API contracts
+- Dependencies
 
-Do NOT include file paths or code snippets, because they go out of date quickly.
-DO include diagrams, abstract data flows, module dependencies, and public interface abstractions.
+If the feature integrates external APIs, state the exact contract to use, from authoritative sources such as the API docs. If the feature adds or modifies dependencies, state the EXACT version to use. Do NOT include file paths or code snippets, because they go out of date quickly. DO include diagrams, abstract data flows, module dependencies, and public interface abstractions. Mention rejected alternatives when the reason for rejecting them informs the implementation.
 
 ## Testing Decisions
 
-A list of the testing decisions that you made. Include:
+A list of the testing decisions that were made. Include:
 
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules the tests cover

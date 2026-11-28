@@ -1,14 +1,26 @@
-## Reviewer prompt
+# Review prompt template
 
-Review this implementation plan.
+<review-prompt-template>
+
+Review this implementation plan and spec.
 
 Read the implementation plan at: [implementation_plan_file_path]
-Reference the spec at: [spec_file_path]
+Read the spec at: [spec_file_path]
 
 Addressed from last review:
-[If this is a re-review, summarize how the implementation plan was updated to address ALL previous feedbacks. Use bullet points]
+[If this is a re-review, summarize how the implementation plan and spec were updated to address ALL previous feedback. Use bullet points]
 
-Be critical. Evaluate:
+### Spec review
+
+For the spec verify:
+
+1. Are all stated goals and design decisions internally consistent?
+2. Is the spec self-contained, and are all open questions answered?
+3. Is the stated outcome verifiable?
+
+### Implementation plan review
+
+For the implementation plan verify:
 
 1. **Spec alignment**
     - Does each task trace to a spec requirement?
@@ -35,21 +47,4 @@ Be critical. Evaluate:
 - Suggest only the smallest changes that meet the criteria above and stay within the spec scope.
 - Do not contradict previous feedback without a strong rationale.
 
-Output your review as:
-
-<review-template>
-
-## Implementation plan review
-
-**Verdict:** PASSED | NEEDS_CHANGES
-
-### Findings
-- [severity] [absolute/path/file.ext:line] <issue>
-
-### Required Changes
-- [ ] [Specific change needed]
-
-### Risk Notes
-- [Risks to monitor during implementation]
-
-</review-template>
+</review-prompt-template>

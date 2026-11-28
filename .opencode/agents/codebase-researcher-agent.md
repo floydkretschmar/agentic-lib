@@ -1,7 +1,7 @@
 ---
 description: Read-only codebase explorer that gathers evidence before anyone proposes changes.
 mode: subagent
-model: anthropic/claude-opus-5-5#medium
+model: claude-opus-5-5#medium
 permissions:
   - action: edit
     resource: "*"

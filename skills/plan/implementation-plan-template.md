@@ -4,15 +4,7 @@
 
 # Implementation plan: <Feature Name>
 
-> Source spec: <brief identifier or link>
-
-## Architectural decisions
-
-Durable decisions that apply across all phases:
-
-- **Routes**: ...
-- **Schema**: ...
-- **Key models**: ...
+Source spec: <brief identifier or link>
 
 ---
 
@@ -21,12 +13,12 @@ Durable decisions that apply across all phases:
 **User stories**: <list from spec>
 
 ### What to build
-[The end-to-end behavior this ticket makes work, from the user's perspective, not a layer-by-layer implementation. Reference architectural decisions from the spec where applicable]
+[The end-to-end behavior this phase makes work, from the user's perspective, not a layer-by-layer implementation. Reference architectural decisions from the spec where applicable]
 
 #### Step 1.1: Write failing test
 List ALL test scenarios and edge cases of the phase in this format:
 
-- [Test class 1]
+- [Test case 1]
     - [Flow 1]
         - [Happy path]:
             - [input] -> [expected output]
@@ -37,15 +29,16 @@ List ALL test scenarios and edge cases of the phase in this format:
     - [Flow 2]
         - ...
     - [Flow 3]
-- [Test class 2]
+- [Test case 2]
     - ...
       ...
 
 **Run:** The narrowest relevant test command (a class or method, if possible).
-**Expect:** FAIL (red)
 
 #### Step 1.2: Implement minimal code
-A short description of the end-to-end behavior of this vertical slice, not a layer-by-layer implementation.
+[ A short description of the end-to-end behavior of this vertical slice, not a layer-by-layer implementation. ]
+
+Make as few of the test paths from the previous step pass at a time as possible. Ideally, make one test pass at a time.
 
 #### Step 1.3: Verify test passes
 **Run:** The same test command as in Step 1.1.
@@ -55,9 +48,9 @@ A short description of the end-to-end behavior of this vertical slice, not a lay
 A complete list of ALL refactor candidates for this vertical slice, in both production code and test classes. The main goal of the refactor must be to REDUCE lines of code. Follow DRY and YAGNI.
 
 ### Acceptance criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
+- [ ] Given ... When ... Then ... And ...
+- [ ] Given ... When ... Then ... And ...
+- [ ] Given ... When ... Then ... And ...
 
 ## Phase 2: <Title>
 
@@ -105,20 +98,30 @@ A complete list of ALL refactor candidates for this vertical slice, in both prod
 
 [Repeat for each phase...]
 
+---
+
 # Manual verification
-All manual steps that make sure that the implemented feature behaves correctly in a real environment, for all critical user-facing scenarios. A non-technical user must be able to execute them.
+[ All manual steps that make sure that the implemented feature behaves correctly in a real environment, for all critical user-facing scenarios. A non-technical user must be able to execute them. ]
 
 # Task tracking
-- [ ] Step 1
-- [ ] Step 2
+- [ ] Phase 1
+  - [ ] Step 1.1
+  - [ ] Step 1.2 + 1.3
+  - [ ] Step 1.4
+- [ ] Phase 2
+  - [ ] Step 2.1
+  - [ ] Step 2.2 + 2.3
+  - [ ] Step 2.4
 - ...
 
-# Review findings:
-- Step 1
+# Review findings
+- Spec and plan review
+- Phase 1
   - [Finding 1] -> [Planned fix]
   - [Finding 2] -> [Planned fix]
+  - [Open question] -> [Recorded decision]
   - ...
-- Step 2
+- Phase 2
 - ...
 
 </implementation-plan-template>
