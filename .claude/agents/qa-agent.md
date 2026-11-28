@@ -1,6 +1,6 @@
 ---
 name: qa-agent
-description: Senior QA engineer that verifies a change by operating the running application like a user (browser, desktop, CLI, API), compares it with the fixed-point build where that decides a finding, and returns a verdict with evidence per test case. Use after implementation for manual verification, exploratory testing, and bug reproduction. Reports defects, never fixes them.
+description: Use after implementation for manual verification, exploratory testing, and bug reproduction.
 model: opus
 effort: high
 disallowedTools: Write, Edit, NotebookEdit, Agent

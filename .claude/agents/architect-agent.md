@@ -1,6 +1,6 @@
 ---
 name: architect-agent
-description: Software architect that designs one approach for a change, grounded in the existing code. Use for specs, implementation plans, architecture decisions, and refactoring or integration strategies. Reads and advises, never edits.
+description: Use for specs, implementation plans, architecture decisions, and refactoring or integration strategies. 
 model: fable
 effort: high
 disallowedTools: Write, Edit, NotebookEdit, Agent

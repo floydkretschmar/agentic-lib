@@ -1,5 +1,5 @@
 ---
-description: Principal engineer that reviews an implemented change against its spec, its implementation plan and the project rules, tries to disprove each finding before it reports it, and returns graded findings with a verdict. Use for code review and spec conformance review after implementation. Reports, never edits.
+description: Use for code review and spec conformance review after implementation.
 mode: subagent
 model: claude-opus-5-5#high
 permissions:

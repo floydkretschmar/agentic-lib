@@ -1,5 +1,5 @@
 ---
-description: Read-only web explorer that gathers evidence before anyone proposes changes.
+description: Use for web exploration that gathers evidence before proposing changes.
 mode: subagent
 model: claude-opus-5-5#medium
 permissions:

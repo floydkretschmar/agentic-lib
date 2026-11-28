@@ -1,5 +1,5 @@
 ---
-description: Read-only codebase explorer that gathers evidence before anyone proposes changes.
+description: Use for gathering evidence in the code base before anyone proposing changes.
 mode: subagent
 model: claude-opus-5-5#medium
 permissions:

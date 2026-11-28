@@ -1,6 +1,6 @@
 ---
 name: codebase-researcher-agent
-description: Read-only codebase explorer that gathers evidence before anyone proposes changes.
+description: Use for gathering evidence in the code base before anyone proposing changes.
 model: opus
 effort: medium
 disallowedTools: Write, Edit, NotebookEdit

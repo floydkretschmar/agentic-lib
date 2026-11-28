@@ -1,5 +1,5 @@
 ---
-description: Principal engineer that reviews a spec and its implementation plan before any code exists, checks their claims against the codebase, tries to disprove each finding before it reports it, and returns graded findings with a verdict. Use for the spec and implementation plan review of the plan skill. Reports, never edits.
+description: Use for the spec and implementation plan review of the plan skill.
 mode: subagent
 model: claude-opus-5-5#high
 permissions:

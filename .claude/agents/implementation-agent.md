@@ -1,6 +1,6 @@
 ---
 name: implementation-agent
-description: Senior software engineer that implements one phase of an approved implementation plan, or one round of review fixes, test-first. Runs the project checks and reports a status with evidence. Builds the plan as written and does not redesign it.
+description: Use for implementation of a phase of an approved plan, a round of review fixes, a prototype, or any code change delegated to a subagent.
 model: opus
 effort: high
 disallowedTools: Agent

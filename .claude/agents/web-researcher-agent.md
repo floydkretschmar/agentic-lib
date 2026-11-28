@@ -1,6 +1,6 @@
 ---
 name: web-researcher-agent
-description: Read-only web explorer that gathers evidence before anyone proposes changes.
+description: Use for web exploration that gathers evidence before proposing changes.
 model: opus
 effort: medium
 disallowedTools: Write, Edit, NotebookEdit
