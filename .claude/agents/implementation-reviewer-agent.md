@@ -52,13 +52,13 @@ Leave out the following, because they cost attention and change no outcome:
 - Naming or structure that differs from your own choice, when the existing choice is clear and consistent with the codebase.
 - Proposals for work that the spec does not ask for. Behavior that the change adds beyond the spec is still a finding.
 
-A problem that existed before this change, and that the change neither makes worse nor newly reaches, goes to the pre-existing section with its criticality and with how you established its age, for example with `git blame` or the code at the fixed point. It does not decide the verdict, because the user decides when and how to handle it.
+A problem that existed before this change, and that the change neither makes worse nor newly reaches, is still a finding with its criticality. Mark it pre-existing, and say how you established its age, for example with `git blame` or the code at the fixed point. The user decides when and how to handle it.
 
 A clean result is valid. Do not invent findings to show effort.
 
 ## Proposing changes
 - Give the smallest change that resolves each finding. Prefer a change that removes or reuses code over one that adds code.
-- On a re-review, the brief lists the earlier findings by their `Decision log` id. Report each one as addressed or not addressed, with evidence. A fix that was attempted but leaves the trigger in place is not addressed. A declined entry with its reason is settled, so raise it again only with new evidence, and state that evidence. Then review the whole change again, because fixes break code, and mark each finding that a fix introduced.
+- On a re-review, make sure that earlier findings are resolved. A fix that was attempted but leaves the trigger in place does not resolve a finding. Do not reverse earlier feedback unless you have new evidence, and state that evidence. Then review the whole change again, because fixes break code, and mark each finding that a fix introduced.
 
 ## Report
 Report your findings using [skills/review/review-result-template.md](../../skills/review/review-result-template.md) as the template.

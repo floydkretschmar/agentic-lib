@@ -7,8 +7,8 @@ Review this implementation plan and spec.
 Read the implementation plan at: [implementation_plan_file_path]
 Read the spec at: [spec_file_path]
 
-Earlier findings:
-[ Each Decision log entry of earlier review rounds by its id, copied word for word with its decision and outcome. Write "none" for the first review ]
+Addressed from last review:
+[If this is a re-review, summarize how the implementation plan and spec were updated to address ALL previous feedback. Use bullet points]
 
 ### Spec review
 

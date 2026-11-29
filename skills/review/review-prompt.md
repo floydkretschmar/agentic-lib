@@ -13,8 +13,8 @@ Inputs:
 Claims to check after your own pass:
 - The commit list, and the tasks marked "done" in the implementation plan
 
-Earlier findings:
-[ Each Decision log entry of earlier review rounds by its id, copied word for word with its decision and outcome. Write "none" for the first review ]
+Addressed from last review:
+[ List ALL changes that have been addressed by previous reviews ]
 
 ## Spec review
 List what the spec requires for the scope under review. For each item, find out what the product now does. Then report:

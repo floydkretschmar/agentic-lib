@@ -35,6 +35,6 @@ Have a new qa-agent test the change in the running application. Each step in the
 ### Step 4: Consolidate results
 Wait until both agents have finished, and do not edit the checkout while they run. If an agent returns no result that follows the template, spawn it again once. If the second run fails too, the final verdict is `NEEDS_CHANGES`, and the result names the missing review.
 
-Verify each blocking finding yourself before you accept it: read its evidence again or run its command. Decline a finding only with a concrete disproof, such as the guard at file:line or a command and its output. A rationale of the author is not a disproof.
+Verify each blocking finding yourself before you accept it: read its evidence again or run its command. Drop a finding only with a concrete disproof, such as the guard at file:line or a command and its output. A rationale of the author is not a disproof.
 
-Consolidate the results of both agents into one review result that follows [review-result-template.md](review-result-template.md), and decide the verdict with its rule. Return the consolidated review result.
+Consolidate the remaining findings of both agents into one review result that follows [review-result-template.md](review-result-template.md). If a blocking finding remains, the final verdict is `NEEDS_CHANGES`. Return the consolidated review result.

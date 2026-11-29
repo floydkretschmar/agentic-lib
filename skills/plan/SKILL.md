@@ -111,9 +111,9 @@ Spawn a fresh plan-reviewer-agent to review both the spec and the implementation
 
 If the reviewer returns `NEEDS_CHANGES`:
 1. Use the `interview` skill to clarify strategic questions that the reviewer might have brought up
-2. Update the spec and the implementation plan, and record each finding in the `Decision log` of the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
+2. Update the spec and the implementation plan, and record each finding with its fix under `Review findings` in the implementation plan. Strongly prefer edits that shorten or modify existing specifications over adding new ones
 3. Run a fresh plan-reviewer-agent with the prompt from Step 10
-4. Repeat until the verdict is `PASSED`, for at most 3 reviews. After the third review, present each remaining blocking finding to the user as a decision. Reaching the limit is not a pass
+4. Repeat until the verdict is `PASSED`
 
 ### Step 12: Update docs
 

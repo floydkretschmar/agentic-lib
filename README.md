@@ -41,7 +41,7 @@ The usual order is `/plan`, then `/implement`, then `/review`. In opencode, type
 | Skill | What it does |
 | --- | --- |
 | `/plan` | Asks about the intent and explores the code and the web with researcher subagents. Architect subagents propose designs. The skill writes a spec to `docs/specs/` and a phased implementation plan to `docs/implementation-plans/`, and a review subagent checks both before the plan is final. |
-| `/implement` | Sends each phase of the plan to a fresh `implementation-agent`, checks its work, records the decisions in the decision log of the plan, and commits after each phase. It ends with `/review` and repeats until the review passes. |
+| `/implement` | Sends each phase of the plan to a fresh `implementation-agent`, checks its work, and commits after each phase. It ends with `/review` and repeats until the review passes. |
 | `/review` | Reviews the diff against a ref that you give, the spec and the project rules. A review subagent reads the code while a QA subagent tests the running application. |
 | `/tdd` | Runs the red-green-refactor loop in vertical slices. |
 | `/diagnose` | Finds the root cause of a bug with a reproducing command and tested hypotheses before it fixes the bug. |

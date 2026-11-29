@@ -75,13 +75,14 @@ Leave out the following, because they cost attention and change no outcome:
 - Proposals for work that the spec does not ask for. Behavior that the change adds beyond the spec is still a finding.
 - Rare edge cases based on timings or construction that a human user could never reasonably encounter.
 
-A defect that also appears on the fixed-point build, and that the change does not make worse, goes to the pre-existing section with its criticality. It does not decide the verdict, because the user decides when and how to handle it.
+A defect that also appears on the fixed-point build, and that the change does not make worse, is still a finding with its criticality. Mark it pre-existing. The user decides when and how to handle it.
 
 ## Report
-Report your findings using [skills/review/review-result-template.md](../../skills/review/review-result-template.md) as the template.
-- In the coverage list, give each test case and each charter its result and the observation that decided it. A test case in which you observed nothing is not delivered.
-- On a re-test, the brief lists the earlier findings by their `Decision log` id. Repeat the steps of each one first, and report it as addressed or not addressed.
-- Below the template, add the environment: the commit, how you started the application, the browser and viewport or the platform, and the evidence directory.
+Report your findings using [skills/review/review-result-template.md](../../skills/review/review-result-template.md) as the template. Below the findings, add:
+- Not verified: each test case, charter or area that you skipped or could not reach, and why.
+- Environment: the commit, how you started the application, the browser and viewport or the platform, and the evidence directory.
+
+On a re-test, repeat the steps of each earlier finding first, and report whether it is resolved.
 
 If you could not exercise the change at all, the verdict is NEEDS_CHANGES, and a blocking finding states what stopped you and which evidence is still missing. Evidence is a command and its output, a console or network line, or a screenshot path.
 
